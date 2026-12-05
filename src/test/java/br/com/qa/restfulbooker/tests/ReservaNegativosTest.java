@@ -51,10 +51,11 @@ class ReservaNegativosTest {
     }
 
     @Test
-    @DisplayName("Consultar sem Accept JSON responde 418 [observado por terceiros: confirme]")
-    void consultarSemAccept() {
+    @DisplayName("Consultar com Accept em lista responde 418 [observado; o HTTP permite lista]")
+    void consultarComAcceptEmLista() {
         int id = criarReserva();
-        reservas.buscarSemAccept(id).then().statusCode(418);
+        reservas.buscarComAcceptEmLista(id).then().statusCode(418);
         reservas.excluir(id, token);
     }
+    
 }

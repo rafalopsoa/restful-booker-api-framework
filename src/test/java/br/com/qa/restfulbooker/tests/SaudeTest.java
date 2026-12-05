@@ -21,5 +21,12 @@ class SaudeTest {
 				.time(lessThan(20000L));
 	}
 	
+	@Test
+	void mostrarConfiguracao() {
+	    System.out.println("Ambiente: " + Config.ambiente());
+	    System.out.println("Base URI: " + Config.baseUri());
+	    System.out.println("Timeout de leitura: " + Config.timeoutLeitura());
+	}
+	
 	
 }

@@ -3,6 +3,7 @@ package br.com.qa.restfulbooker.specs;
 import br.com.qa.restfulbooker.config.Config;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.common.config.NumberReturnType;
+import io.restassured.config.HttpClientConfig;
 import io.restassured.config.JsonConfig;
 import io.restassured.config.LogConfig;
 import io.restassured.config.RestAssuredConfig;
@@ -19,18 +20,21 @@ public final class Specs {
 	}
 
 	public static RestAssuredConfig configuracao() {
-		return RestAssuredConfig.config()
-				.jsonConfig(JsonConfig.jsonConfig()
-							.numberReturnType(NumberReturnType.BIG_DECIMAL))
-				.logConfig(LogConfig.logConfig()
-							.enableLoggingOfRequestAndResponseIfValidationFails());
+	    return RestAssuredConfig.config()
+	            .httpClient(HttpClientConfig.httpClientConfig()
+	                    .connectTimeout(Config.timeoutConexao())
+	                    .readTimeout(Config.timeoutLeitura()))
+	            .jsonConfig(JsonConfig.jsonConfig()
+	                    .numberReturnType(NumberReturnType.BIG_DECIMAL))
+	            .logConfig(LogConfig.logConfig()
+	                    .enableLoggingOfRequestAndResponseIfValidationFails());
 	}
 	
 	/** Requisição padrão: JSON e Accept JSON, com log só quando uma verificação falhar. */
 	
 	public static RequestSpecification requisicao() {
 		return base()
-				.setAccept(ContentType.JSON)
+				.setAccept("application/json")
 				.build();
 	}
 	

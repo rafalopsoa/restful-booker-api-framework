@@ -1,6 +1,7 @@
 package br.com.qa.restfulbooker.clients;
 
 import br.com.qa.restfulbooker.specs.Specs;
+import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 
 import java.util.Map;
@@ -41,13 +42,15 @@ public class BookingClient {
 				.get(RESERVA);
 	}
 	
-    public Response buscarSemAccept(int id) {
-        return given()
-                .spec(Specs.requisicaoSemAccept())
-                .pathParam("id", id)
-            .when()
-                .get(RESERVA);
-    }
+	/** Envia o Accept em lista (o ContentType.JSON do Rest Assured). O Restful-booker responde 418. */
+	public Response buscarComAcceptEmLista(int id) {
+	    return given()
+	            .spec(Specs.requisicaoSemAccept())
+	            .accept(ContentType.JSON)
+	            .pathParam("id", id)
+	        .when()
+	            .get(RESERVA);
+	}
 	
 	public Response criar(Object reserva) {
 		return given()
