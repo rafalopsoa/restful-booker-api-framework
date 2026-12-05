@@ -16,8 +16,8 @@
         <!-- Versões conferidas em 20/11/2026. Confira as mais recentes no Maven Central. -->
         <rest-assured.version>6.3.0</rest-assured.version>
         <junit.version>5.14.4</junit.version>
-        <surefire.version>3.6.0</surefire.version>
         <jackson.version>2.21.4</jackson.version>
+        <surefire.version>3.6.0</surefire.version>
     </properties>
 
     <dependencyManagement>
@@ -33,6 +33,7 @@
     </dependencyManagement>
 
     <dependencies>
+        <!-- Módulo 01: Rest Assured e JUnit -->
         <dependency>
             <groupId>io.rest-assured</groupId>
             <artifactId>rest-assured</artifactId>
@@ -44,12 +45,22 @@
             <artifactId>junit-jupiter</artifactId>
             <scope>test</scope>
         </dependency>
+
+        <!-- Módulo 04: Jackson (objeto Java <-> JSON) -->
         <dependency>
-    <groupId>com.fasterxml.jackson.core</groupId>
-    <artifactId>jackson-databind</artifactId>
-    <version>${jackson.version}</version>
-    <scope>test</scope>
-		</dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>${jackson.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Módulo 08: validação de contrato com JSON Schema -->
+        <dependency>
+            <groupId>io.rest-assured</groupId>
+            <artifactId>json-schema-validator</artifactId>
+            <version>${rest-assured.version}</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>

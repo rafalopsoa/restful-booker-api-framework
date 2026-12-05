@@ -4,6 +4,7 @@ import br.com.qa.restfulbooker.support.TesteBase;
 import br.com.qa.restfulbooker.clients.AuthClient;
 import br.com.qa.restfulbooker.config.Config;
 import br.com.qa.restfulbooker.models.Credenciais;
+import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -33,6 +34,15 @@ class AutenticacaoTest {
                 .statusCode(200)
                 .body("token", nullValue())
                 .body("reason", equalTo("Bad credentials"));
+    }
+    
+    @Test
+    @DisplayName("POST /auth devolve token no formato do contrato")
+    void contratoToken() {
+        auth.criarToken(new Credenciais(Config.usuario(), Config.senha()))
+            .then()
+                .statusCode(200)
+                .body(matchesJsonSchemaInClasspath("schemas/token-schema.json"));
     }
 }
 
