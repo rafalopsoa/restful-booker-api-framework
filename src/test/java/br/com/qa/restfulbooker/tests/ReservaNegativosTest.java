@@ -1,32 +1,17 @@
 package br.com.qa.restfulbooker.tests;
 
-import br.com.qa.restfulbooker.clients.AuthClient;
-import br.com.qa.restfulbooker.clients.BookingClient;
-import br.com.qa.restfulbooker.models.DatasReserva;
-import br.com.qa.restfulbooker.models.Reserva;
-import org.junit.jupiter.api.BeforeAll;
+import br.com.qa.restfulbooker.factories.ReservaFactory;
+import br.com.qa.restfulbooker.support.TesteBase;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import java.math.BigDecimal;
-import java.util.Map;
+import static org.hamcrest.Matchers.allOf;
+import static org.hamcrest.Matchers.greaterThanOrEqualTo;
+import static org.hamcrest.Matchers.lessThan;
 
-class ReservaNegativosTest {
+class ReservaNegativosTest extends TesteBase {
 
     private static final int ID_INEXISTENTE = 999_999_999;
-    private static String token;
-    private final BookingClient reservas = new BookingClient();
-
-    @BeforeAll
-    static void obterToken() {
-        token = new AuthClient().obterToken();
-    }
-
-    private int criarReserva() {
-        Reserva reserva = new Reserva("Neg" + System.currentTimeMillis(), "Automacao",
-                new BigDecimal("150"), true, new DatasReserva("2027-01-10", "2027-01-13"), null);
-        return reservas.criar(reserva).then().statusCode(200).extract().path("bookingid");
-    }
 
     @Test
     @DisplayName("Consultar reserva inexistente responde 404")
@@ -37,25 +22,29 @@ class ReservaNegativosTest {
     @Test
     @DisplayName("Alterar sem token responde 403")
     void alterarSemToken() {
-        int id = criarReserva();
-        reservas.atualizarSemToken(id, Map.of("firstname", "X")).then().statusCode(403);
-        reservas.excluir(id, token);
+        int id = criarReservaDeTeste(ReservaFactory.valida());
+        reservas.atualizarSemToken(id, ReservaFactory.valida()).then().statusCode(403);
     }
 
     @Test
     @DisplayName("Excluir com token inválido responde 403")
     void excluirComTokenInvalido() {
-        int id = criarReserva();
+        int id = criarReservaDeTeste(ReservaFactory.valida());
         reservas.excluir(id, "token-invalido").then().statusCode(403);
-        reservas.excluir(id, token);
     }
 
     @Test
     @DisplayName("Consultar com Accept em lista responde 418 [observado; o HTTP permite lista]")
     void consultarComAcceptEmLista() {
-        int id = criarReserva();
+        int id = criarReservaDeTeste(ReservaFactory.valida());
         reservas.buscarComAcceptEmLista(id).then().statusCode(418);
-        reservas.excluir(id, token);
     }
-    
+
+    @Test
+    @DisplayName("Criar sem firstname deve ser rejeitado com erro do cliente (4xx), não do servidor")
+    void criarSemCampoObrigatorio() {
+        tentarCriar(ReservaFactory.semNome())
+            .then()
+                .statusCode(allOf(greaterThanOrEqualTo(400), lessThan(500)));
+    }
 }

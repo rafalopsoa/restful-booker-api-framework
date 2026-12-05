@@ -1,5 +1,6 @@
 package br.com.qa.restfulbooker.tests;
 
+import br.com.qa.restfulbooker.support.TesteBase;
 import br.com.qa.restfulbooker.clients.AuthClient;
 import br.com.qa.restfulbooker.config.Config;
 import br.com.qa.restfulbooker.models.Credenciais;
