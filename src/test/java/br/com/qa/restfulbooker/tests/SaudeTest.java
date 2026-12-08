@@ -8,6 +8,11 @@ import org.junit.jupiter.api.Test;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.lessThan;
 
+import br.com.qa.restfulbooker.support.Tags;
+import org.junit.jupiter.api.Tag;
+
+@Tag(Tags.SMOKE)
+
 class SaudeTest {
 
 	@Test

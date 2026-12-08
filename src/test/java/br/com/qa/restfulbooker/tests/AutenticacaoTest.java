@@ -13,11 +13,16 @@ import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.nullValue;
 
+import br.com.qa.restfulbooker.support.Tags;
+import org.junit.jupiter.api.Tag;
+
+
 class AutenticacaoTest {
 	
     private final AuthClient auth = new AuthClient();
 
     @Test
+    @Tag(Tags.SMOKE)    
     @DisplayName("Credencial válida gera token")
     void credencialValidaGeraToken() {
         auth.criarToken(new Credenciais(Config.usuario(), Config.senha()))
@@ -27,6 +32,7 @@ class AutenticacaoTest {
     }
 
     @Test
+    @Tag(Tags.REGRESSAO)
     @DisplayName("Senha errada não gera token [status e corpo: confirme no seu diário do Módulo 02]")
     void senhaErradaNaoGeraToken() {
         auth.criarToken(new Credenciais(Config.usuario(), "senha-errada"))
@@ -37,6 +43,7 @@ class AutenticacaoTest {
     }
     
     @Test
+    @Tag(Tags.CONTRATO)
     @DisplayName("POST /auth devolve token no formato do contrato")
     void contratoToken() {
         auth.criarToken(new Credenciais(Config.usuario(), Config.senha()))

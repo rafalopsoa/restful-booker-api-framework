@@ -1,12 +1,15 @@
 package br.com.qa.restfulbooker.tests;
 
 import br.com.qa.restfulbooker.factories.ReservaFactory;
+import br.com.qa.restfulbooker.support.Tags;
 import br.com.qa.restfulbooker.support.TesteBase;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 
+@Tag(Tags.CONTRATO)
 class ReservaContratoTest extends TesteBase {
 
     @Test

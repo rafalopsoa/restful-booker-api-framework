@@ -4,8 +4,10 @@ import br.com.qa.restfulbooker.factories.ReservaBuilder;
 import br.com.qa.restfulbooker.factories.ReservaFactory;
 import br.com.qa.restfulbooker.models.Reserva;
 import br.com.qa.restfulbooker.models.ReservaCriada;
+import br.com.qa.restfulbooker.support.Tags;
 import br.com.qa.restfulbooker.support.TesteBase;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import java.util.Map;
@@ -18,6 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 class ReservaCrudTest extends TesteBase {
 
     @Test
+    @Tag(Tags.SMOKE)
     @DisplayName("Criar reserva devolve id e os mesmos dados enviados")
     void criarReserva() {
         Reserva enviada = ReservaFactory.valida();
@@ -40,6 +43,7 @@ class ReservaCrudTest extends TesteBase {
     }
 
     @Test
+    @Tag(Tags.REGRESSAO)
     @DisplayName("Fluxo completo: criar, consultar, alterar (PUT), alterar parcial (PATCH) e excluir")
     void fluxoCompleto() {
         int id = criarReservaDeTeste(ReservaFactory.valida());
@@ -64,6 +68,7 @@ class ReservaCrudTest extends TesteBase {
     }
     
     @Test
+    @Tag(Tags.REGRESSAO)
     @DisplayName("Reserva sem depósito é gravada com depositpaid false")
     void criarSemDeposito() {
         int id = criarReservaDeTeste(ReservaFactory.semDeposito());
@@ -71,6 +76,7 @@ class ReservaCrudTest extends TesteBase {
     }
     
     @Test
+    @Tag(Tags.REGRESSAO)
     @DisplayName("Criar reserva montada pelo builder com nome e total definidos")
     void criarComBuilder() {
         Reserva enviada = ReservaBuilder.uma()

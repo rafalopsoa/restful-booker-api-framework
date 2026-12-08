@@ -18,6 +18,9 @@
         <junit.version>5.14.4</junit.version>
         <jackson.version>2.21.4</jackson.version>
         <surefire.version>3.6.0</surefire.version>
+
+        <!-- Módulo 09: tags excluídas por padrão. Sobrescreva com -Dgrupos.excluidos=... -->
+        <grupos.excluidos>beeceptor,bug-conhecido</grupos.excluidos>
     </properties>
 
     <dependencyManagement>
@@ -69,6 +72,9 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>${surefire.version}</version>
+                <configuration>
+                    <excludedGroups>${grupos.excluidos}</excludedGroups>
+                </configuration>
             </plugin>
         </plugins>
     </build>

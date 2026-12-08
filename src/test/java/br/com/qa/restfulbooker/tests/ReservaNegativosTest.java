@@ -1,6 +1,7 @@
 package br.com.qa.restfulbooker.tests;
 
 import br.com.qa.restfulbooker.factories.ReservaFactory;
+import br.com.qa.restfulbooker.support.Tags;
 import br.com.qa.restfulbooker.support.TesteBase;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -9,6 +10,10 @@ import static org.hamcrest.Matchers.allOf;
 import static org.hamcrest.Matchers.greaterThanOrEqualTo;
 import static org.hamcrest.Matchers.lessThan;
 
+import br.com.qa.restfulbooker.support.Tags;
+import org.junit.jupiter.api.Tag;
+
+@Tag(Tags.REGRESSAO)
 class ReservaNegativosTest extends TesteBase {
 
     private static final int ID_INEXISTENTE = 999_999_999;
