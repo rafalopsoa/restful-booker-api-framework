@@ -33,6 +33,12 @@ public final class ReservaFactory {
         return new Reserva(nome, base.lastname(), base.totalprice(), base.depositpaid(),
                 base.bookingdates(), base.additionalneeds());
     }
+    
+    public static Reserva comSobrenome(String sobrenome) {
+        Reserva base = valida();
+        return new Reserva(base.firstname(), sobrenome, base.totalprice(), base.depositpaid(),
+                base.bookingdates(), base.additionalneeds());
+    }
 
     public static Reserva comTotal(BigDecimal total) {
         Reserva base = valida();
