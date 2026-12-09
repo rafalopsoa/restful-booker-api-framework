@@ -2,25 +2,40 @@ package br.com.qa.restfulbooker.support;
 
 import br.com.qa.restfulbooker.clients.AuthClient;
 import br.com.qa.restfulbooker.clients.BookingClient;
+import br.com.qa.restfulbooker.config.Config;
 import br.com.qa.restfulbooker.models.Reserva;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
 
 import java.util.ArrayList;
 import java.util.List;
 
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
+
 /**
  * Base de todos os testes que falam com o Restful-booker:
- * 1) fornece o token sob demanda;
- * 2) apaga, depois de cada teste, as reservas que o teste criou.
- * (No Módulo 11 ela ganha a verificação de ambiente.)
+ * 1) verifica o ambiente antes de cada classe de teste (Módulo 11);
+ * 2) fornece o token sob demanda;
+ * 3) apaga, depois de cada teste, as reservas que o teste criou.
  */
 public abstract class TesteBase {
 
+    private static Diagnostico diagnostico;
     private static String token;
 
     protected final BookingClient reservas = new BookingClient();
     private final List<Integer> idsParaExcluir = new ArrayList<>();
+
+    @BeforeAll
+    static void verificarAmbiente() {
+        if (diagnostico == null) {
+            diagnostico = new VerificadorDeAmbiente().diagnosticar();
+        }
+        assumeTrue(diagnostico.disponivel(),
+                () -> "AMBIENTE INDISPONÍVEL [" + Config.ambiente() + "]: " + diagnostico.motivo()
+                        + " | Testes abortados: isto não é defeito da aplicação.");
+    }
 
     protected static String token() {
         if (token == null) {

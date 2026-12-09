@@ -13,7 +13,7 @@ import org.junit.jupiter.api.Tag;
 
 @Tag(Tags.SMOKE)
 
-class SaudeTest {
+class SaudeTest extends TesteBase{
 
 	@Test
 	@DisplayName("GET /ping responde 201 em menos de 20 segundos [201 observado, convenção seria 200]")

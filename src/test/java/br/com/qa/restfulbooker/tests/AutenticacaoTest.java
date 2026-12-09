@@ -7,6 +7,7 @@ import br.com.qa.restfulbooker.models.Credenciais;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import br.com.qa.restfulbooker.support.TesteBase;
 
 import static org.hamcrest.Matchers.emptyOrNullString;
 import static org.hamcrest.Matchers.equalTo;
@@ -17,7 +18,7 @@ import br.com.qa.restfulbooker.support.Tags;
 import org.junit.jupiter.api.Tag;
 
 
-class AutenticacaoTest {
+class AutenticacaoTest extends TesteBase{
 	
     private final AuthClient auth = new AuthClient();
 
