@@ -16,7 +16,10 @@ import static org.hamcrest.Matchers.equalTo;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Allure;
 
+@Feature("Reservas - CRUD")
 class ReservaCrudTest extends TesteBase {
 
     @Test
@@ -46,25 +49,35 @@ class ReservaCrudTest extends TesteBase {
     @Tag(Tags.REGRESSAO)
     @DisplayName("Fluxo completo: criar, consultar, alterar (PUT), alterar parcial (PATCH) e excluir")
     void fluxoCompleto() {
-        int id = criarReservaDeTeste(ReservaFactory.valida());
+        int id = Allure.step("Criar reserva", () -> criarReservaDeTeste(ReservaFactory.valida()));
 
-        reservas.buscar(id).then().statusCode(200);
+        Allure.step("Consultar a reserva criada", () -> {
+            reservas.buscar(id).then().statusCode(200);
+        });
 
         Reserva alterada = ReservaFactory.valida();
-        reservas.atualizar(id, alterada, token())
-            .then()
-                .statusCode(200)
-                .body("firstname", equalTo(alterada.firstname()));
+        Allure.step("Alterar a reserva inteira (PUT)", () -> {
+            reservas.atualizar(id, alterada, token())
+                .then()
+                    .statusCode(200)
+                    .body("firstname", equalTo(alterada.firstname()));
+        });
 
-        reservas.atualizarParcial(id, Map.of("lastname", "Parcial"), token())
-            .then()
-                .statusCode(200)
-                .body("lastname", equalTo("Parcial"))
-                .body("firstname", equalTo(alterada.firstname()));
+        Allure.step("Alterar só o sobrenome (PATCH)", () -> {
+            reservas.atualizarParcial(id, Map.of("lastname", "Parcial"), token())
+                .then()
+                    .statusCode(200)
+                    .body("lastname", equalTo("Parcial"))
+                    .body("firstname", equalTo(alterada.firstname()));
+        });
 
-        reservas.excluir(id, token()).then().statusCode(201);
+        Allure.step("Excluir [201 observado; convenção seria 200 ou 204]", () -> {
+            reservas.excluir(id, token()).then().statusCode(201);
+        });
 
-        reservas.buscar(id).then().statusCode(404);
+        Allure.step("Consultar de novo: não deve existir", () -> {
+            reservas.buscar(id).then().statusCode(404);
+        });
     }
     
     @Test

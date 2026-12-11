@@ -20,6 +20,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * Roda só com -Denv=beeceptor (falhas simuladas). Não estende TesteBase de propósito:
  * aqui o ambiente "quebrado" é o cenário do teste, não um motivo para abortar.
  */
+import io.qameta.allure.Feature;
+
+@Feature("Framework - triagem de ambiente")
 @Tag(Tags.BEECEPTOR)
 class TriagemAmbienteTest {
 

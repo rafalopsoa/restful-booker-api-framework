@@ -13,11 +13,12 @@
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-        <!-- Versões conferidas em 20/11/2026. Confira as mais recentes no Maven Central. -->
         <rest-assured.version>6.3.0</rest-assured.version>
         <junit.version>5.14.4</junit.version>
         <jackson.version>2.21.4</jackson.version>
         <surefire.version>3.6.0</surefire.version>
+        <!-- Módulo 12: versão conferida em 11/12/2026 (última da linha 2.x) -->
+        <allure.version>2.35.6</allure.version>
 
         <!-- Módulo 09: tags excluídas por padrão. Sobrescreva com -Dgrupos.excluidos=... -->
         <grupos.excluidos>beeceptor,bug-conhecido</grupos.excluidos>
@@ -29,6 +30,14 @@
                 <groupId>org.junit</groupId>
                 <artifactId>junit-bom</artifactId>
                 <version>${junit.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!-- Módulo 12: alinha as versões de todos os módulos do Allure -->
+            <dependency>
+                <groupId>io.qameta.allure</groupId>
+                <artifactId>allure-bom</artifactId>
+                <version>${allure.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -49,7 +58,7 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Módulo 04: Jackson (objeto Java <-> JSON) -->
+        <!-- Módulo 04: Jackson -->
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
@@ -57,11 +66,23 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Módulo 08: validação de contrato com JSON Schema -->
+        <!-- Módulo 08: JSON Schema -->
         <dependency>
             <groupId>io.rest-assured</groupId>
             <artifactId>json-schema-validator</artifactId>
             <version>${rest-assured.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Módulo 12: Allure (versões vêm do allure-bom) -->
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-rest-assured</artifactId>
             <scope>test</scope>
         </dependency>
     </dependencies>

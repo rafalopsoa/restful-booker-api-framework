@@ -12,7 +12,9 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import io.qameta.allure.Feature;
 
+@Feature("Reservas - filtros")
 @Tag(Tags.REGRESSAO)
 class ReservaFiltroTest extends TesteBase {
 

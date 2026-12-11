@@ -16,7 +16,7 @@ public class AuthClient {
 	
 	public Response criarToken(Credenciais credenciais) {
 		return given()
-				.spec(Specs.requisicao())
+				.spec(Specs.requisicaoSemEvidencia())
 				.body(credenciais)
 			.when()
 				.post(AUTH);

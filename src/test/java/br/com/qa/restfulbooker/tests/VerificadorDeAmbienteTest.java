@@ -15,6 +15,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * Testa o PRÓPRIO VerificadorDeAmbiente sem depender de internet nem do Beeceptor.
  * Não estende TesteBase de propósito: o ambiente "fora do ar" é o cenário do teste.
  */
+import io.qameta.allure.Feature;
+
+@Feature("Framework - triagem de ambiente")
 class VerificadorDeAmbienteTest {
 
     @Test

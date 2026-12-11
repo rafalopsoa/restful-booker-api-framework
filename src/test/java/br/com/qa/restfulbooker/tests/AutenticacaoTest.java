@@ -17,7 +17,9 @@ import static org.hamcrest.Matchers.nullValue;
 import br.com.qa.restfulbooker.support.Tags;
 import org.junit.jupiter.api.Tag;
 
+import io.qameta.allure.Feature;
 
+@Feature("Autenticação")
 class AutenticacaoTest extends TesteBase{
 	
     private final AuthClient auth = new AuthClient();

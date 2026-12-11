@@ -9,6 +9,9 @@ import org.junit.jupiter.api.Test;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 
+import io.qameta.allure.Feature;
+
+@Feature("Reservas - contrato")
 @Tag(Tags.CONTRATO)
 class ReservaContratoTest extends TesteBase {
 

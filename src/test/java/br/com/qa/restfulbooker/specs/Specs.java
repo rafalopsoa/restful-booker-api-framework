@@ -10,6 +10,8 @@ import io.restassured.config.RestAssuredConfig;
 import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
 
+import io.qameta.allure.restassured.AllureRestAssured;
+
 /** Especificações reutilizáveis: tudo o que toda requisição tem em comum fica aqui. */
 
 
@@ -29,21 +31,28 @@ public final class Specs {
 	            .logConfig(LogConfig.logConfig()
 	                    .enableLoggingOfRequestAndResponseIfValidationFails());
 	}
-	
-	/** Requisição padrão: JSON e Accept JSON, com log só quando uma verificação falhar. */
-	
-	public static RequestSpecification requisicao() {
-		return base()
-				.setAccept("application/json")
-				.build();
-	}
-	
-	/** Sem Accept explícito: o Rest Assured envia o padrão dele.Usada para investigar o 418. */
-	
-	public static RequestSpecification requisicaoSemAccept() {
-		return base().build();
-	}
-	
+		
+    /** Requisição padrão: JSON, Accept JSON, timeouts, log na falha e evidência no Allure. */
+    public static RequestSpecification requisicao() {
+        return base()
+                .setAccept("application/json")
+                .addFilter(new AllureRestAssured())
+                .build();
+    }
+
+    /** Sem Accept definido na spec: usada para investigar o 418 (Accept em lista). */
+    public static RequestSpecification requisicaoSemAccept() {
+        return base()
+                .addFilter(new AllureRestAssured())
+                .build();
+    }
+
+    /** Para /auth: SEM filtro do Allure, para a senha não ir parar no relatório. */
+    public static RequestSpecification requisicaoSemEvidencia() {
+        return base()
+                .setAccept("application/json")
+                .build();
+    }	
 	private static RequestSpecBuilder base() {
 		return new RequestSpecBuilder()
 				.setBaseUri(Config.baseUri())
